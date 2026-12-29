@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bochen-rechev-v6';
+const CACHE_NAME = 'bochen-rechev-v7';
 const ASSETS = [
   './index.html',
   './manifest.json',
@@ -16,7 +16,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+      Promise.all(keys.filter((k) => k.startsWith('bochen-rechev-') && k !== CACHE_NAME).map((k) => caches.delete(k)))
     )
   );
   self.clients.claim();
